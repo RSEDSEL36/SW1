@@ -1,0 +1,47 @@
+def convert_currency(dollars):
+    rupee = dollars * 88.27
+    pound = dollars * 0.74
+    yuan = dollars * 7.12
+
+    print("\n*****Converted Values*****")
+    print(f"Dollar Value: {dollars}")
+    print(f"In Rupees: {rupee}")
+    print(f"In Pounds: {pound}")
+    print(f"In Yuan: {yuan}")
+
+
+def main():
+    while True:
+        user_input = input("\nEnter a ($)(* to exit): ")
+
+        # Exit condition
+        if user_input.strip() == "*":
+            print("Bye!!!!")
+            break
+
+        numbers = []
+        num_str = ""
+
+        # Extract numbers from the string
+        for ch in user_input:
+            if ch.isdigit() or ch == '.':
+                num_str += ch
+            else:
+                if num_str != "":
+                    numbers.append(float(num_str))
+                    num_str = ""
+        if num_str != "":  # if string ends with number
+            numbers.append(float(num_str))
+
+        if numbers:
+            print("\nExtracted Numbers:")
+            for i, num in enumerate(numbers, start=1):
+                print(f"Number {i}: {num}")
+
+            convert_currency(numbers[0])
+        else:
+            print("No valid numbers found in the input string.")
+
+
+if __name__ == "__main__":
+    main()
